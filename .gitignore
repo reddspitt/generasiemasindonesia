@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Backend local
+backend/app/data/*.db
+backend/.env
+
+# Node / Next
+web/node_modules/
+web/.next/
+web/out/
+web/.env*.local
+
+# Flutter / Android
+android/.dart_tool/
+android/.packages/
+android/build/
+android/.idea/
+*.iml
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
