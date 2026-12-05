@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: gei-api
+    runtime: python
+    plan: free
+    autoDeploy: true
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: GEI_DATABASE_URL
+        value: sqlite:///./data/gei.db
+      - key: GEI_SECRET_KEY
+        generateValue: true
+      - key: GEI_ALGORITHM
+        value: HS256
+      - key: GEI_ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "720"
+      - key: GEI_AI_API_BASE
+        value: https://api.openai.com/v1
+      - key: GEI_AI_API_KEY
+        generateValue: true
+      - key: GEI_AI_MODEL
+        value: gpt-4o-mini
+      - key: GEI_DEFAULT_PII_RETENTION_DAYS
+        value: "365"
+      - key: GEI_DEBUG
+        value: "false"

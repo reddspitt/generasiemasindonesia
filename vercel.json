@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "buildEnvironmentVariables": [
+    "GEI_API_URL"
+  ],
+  "env": {
+    "GEI_API_URL": "@GEI_API_URL"
+  }
+}
